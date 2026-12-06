@@ -1,6 +1,6 @@
 {
   "name": "@wshno/eslint-config",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared ESLint flat config: JavaScript and TypeScript recommended, SonarJS, React (@eslint-react), React Refresh, plus Vitest, Testing Library and Playwright presets",
   "license": "MIT",
   "author": "Hans Christian Winther-Sørensen",

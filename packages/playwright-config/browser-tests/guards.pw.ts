@@ -45,6 +45,8 @@ consoleTest.describe('consoleGuard in warn mode', () => {
     })
     await serve(page, '', '/missing.png', 404)
     await page.goto(origin)
+    // Asserts that nothing arrives, so there is no condition to wait for: give the console a window.
+    // eslint-disable-next-line sonarjs/no-fixed-wait-in-tests
     await page.waitForTimeout(300)
     expect(consoleEntries).toEqual([])
   })
@@ -158,6 +160,8 @@ guardsTest.describe('guardsTest', () => {
         })
         await page.goto(origin)
         await expect.poll(() => cspViolations.length).toBe(1)
+        // Asserts that no duplicate report follows, so there is no condition to wait for.
+        // eslint-disable-next-line sonarjs/no-fixed-wait-in-tests
         await page.waitForTimeout(300)
         expect(consoleEntries).toEqual([])
         expect(failedRequests).toEqual([])
